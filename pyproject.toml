@@ -128,5 +128,5 @@ markers = [
 ]
 
 [tool.coverage.run]
-omit = ["venv/*"]
-include = ["httpx/*", "tests/*"]
+omit = ["venv/*", ".venv/*"]
+branch = true
