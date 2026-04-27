@@ -476,3 +476,21 @@ def test_async_http_transport_handle_async_request_status(mocker):
         await transport.aclose()
 
     trio.run(run)
+
+
+def test_async_http_transport_init_with_socks5_proxy():
+    async def run():
+        transport = AsyncHTTPTransport(proxy="socks5://localhost:1080")
+        assert isinstance(transport._pool, httpcore.AsyncSOCKSProxy)
+        await transport.aclose()
+
+    trio.run(run)
+
+
+def test_async_http_transport_init_with_socks5h_proxy():
+    async def run():
+        transport = AsyncHTTPTransport(proxy="socks5h://localhost:1080")
+        assert isinstance(transport._pool, httpcore.AsyncSOCKSProxy)
+        await transport.aclose()
+
+    trio.run(run)
